@@ -1,0 +1,152 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback';
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-background:          var(--background);
+  --color-foreground:          var(--foreground);
+  --color-card:                var(--card);
+  --color-card-foreground:     var(--card-foreground);
+  --color-popover:             var(--popover);
+  --color-popover-foreground:  var(--popover-foreground);
+  --color-primary:             var(--primary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-secondary:           var(--secondary);
+  --color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:               var(--muted);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-accent:              var(--accent);
+  --color-accent-foreground:   var(--accent-foreground);
+  --color-destructive:         var(--destructive);
+  --color-border:              var(--border);
+  --color-input:               var(--input);
+  --color-ring:                var(--ring);
+  --radius-sm:   calc(var(--radius) * 0.6);
+  --radius-md:   calc(var(--radius) * 0.8);
+  --radius-lg:   var(--radius);
+  --radius-xl:   calc(var(--radius) * 1.4);
+  --radius-2xl:  calc(var(--radius) * 1.8);
+  --radius-3xl:  calc(var(--radius) * 2.2);
+  --radius-4xl:  calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: dark;
+  /* Dark stone + warm sand + orange fire palette */
+  --background:         #0f0e0c;
+  --foreground:         #ede4d3;
+  --card:               #1a1814;
+  --card-foreground:    #d4c5aa;
+  --popover:            #2a2620;
+  --popover-foreground: #ede4d3;
+  --primary:            #d97236;
+  --primary-foreground: #0f0e0c;
+  --secondary:          #2a2620;
+  --secondary-foreground: #d4c5aa;
+  --muted:              #2a2620;
+  --muted-foreground:   #8a7a65;
+  --accent:             #c2581a;
+  --accent-foreground:  #f5f0e8;
+  --destructive:        #8b2020;
+  --border:             #3d3830;
+  --input:              #2a2620;
+  --ring:               #d97236;
+  --radius:             0.25rem;
+
+  /* Extended palette */
+  --stone-deep:   #0f0e0c;
+  --stone-dark:   #1a1814;
+  --stone-mid:    #2a2620;
+  --stone-light:  #3d3830;
+  --sand-dark:    #8a7a65;
+  --sand-mid:     #b5a58a;
+  --sand-light:   #d4c5aa;
+  --sand-pale:    #ede4d3;
+  --orange-fire:  #c2581a;
+  --orange-warm:  #d97236;
+  --orange-glow:  #e8935a;
+  --forest-deep:  #1a2e1a;
+  --forest-mid:   #2d4a2d;
+  --forest-light: #4a6e4a;
+  --graphite:     #4a4540;
+  --white-warm:   #f5f0e8;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--stone-dark); }
+::-webkit-scrollbar-thumb { background: var(--stone-light); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sand-dark); }
+
+/* Selection */
+::selection { background: var(--orange-fire); color: var(--white-warm); }
+
+/* Focus */
+:focus-visible { outline: 1px solid var(--orange-warm); outline-offset: 3px; }
+
+/* Marquee */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+/* Grain noise overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Animated underline */
+.link-line {
+  position: relative;
+  display: inline-block;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--orange-warm);
+  transition: width 0.4s ease;
+}
+.link-line:hover::after { width: 100%; }
+
+/* Section fade-up reveal */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards;
+}
